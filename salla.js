@@ -54,3 +54,70 @@ d.innerHTML='<div class="h t"></div><div class="h b"></div><div class="m"><div c
 var done=false;function open(){if(done)return;done=true;d.classList.add('o');setTimeout(function(){d.remove()},1000)}
 var t=setTimeout(open,3900);d.querySelector('button').onclick=function(){clearTimeout(t);open()};
 })();
+/* ===== قائمة سيالو (بدل قائمة سلة الجانبية) ===== */
+(function(){
+var G='https://hanadi-7.github.io/sialo-store/',IMG=G+'img/';
+function base(){var p=location.pathname.split('/').filter(Boolean);return (location.hostname==='salla.sa'&&p[0])?'/'+p[0]:''}
+var M=[['الأقسام'],
+ ['c_lace','تيشيرتات وبلوزات','بأرقام 23 · 90 · 74 · 98',['23','90','98','74','بولو','أوفر سايز'],'#c-lace'],
+ ['c_leg','بناطيل رياضية','سيملس، شبك متقاطع، والمزيد',['سيملس','شبك متقاطع','قصّات انسيابية'],'#c-leggings'],
+ ['c_hood','هوديات وجاكيتات','خفيفة وشفافة',['هوديات','جاكيتات'],'#c-hoodies'],
+ ['c_sets','أطقم جاهزة','قطعتين مع بعض',null,'#c-sets'],
+ ['c_new','وصل حديثاً','آخر ما نزل',null,'#c-new',1],
+ ['i_med','الملابس الطبية','🔒 مغلق · قيد التجهيز',null,'#c-medical'],
+ ['i_shoe','الأحذية','🔒 مغلق · قيد التجهيز',null,'#c-shoes'],
+ ['فِرق الأرقام'],
+ ['n23','فريق 23','STAY STRONG · 6 ألوان',null,'#t-23','#AE4252'],
+ ['n90','فريق 90','ELEGANCE · 4 ألوان',null,'#t-90','#C6B292'],
+ ['n74','فريق 74','SIALO · لونين',null,'#t-74','#5fb3ad'],
+ ['n98','فريق 98','JERSEY · لونين',null,'#t-98','#2f7a52'],
+ ['تجربتك'],
+ ['i_size','دليل المقاسات','اعرفي مقاسك بدقيقة',null,'@size'],
+ ['i_acc','حسابي','طلباتك وتتبّع الشحن',null,'@acc'],
+ ['تواصلي معنا'],
+ ['i_wa','واتساب 0558007522','نرد عليك بسرعة',null,'https://wa.me/966558007522'],
+ ['i_wa','واتساب 0563854969','نرد عليك بسرعة',null,'https://wa.me/966563854969']];
+var css='#sxd,#sxo{font-family:Tajawal,sans-serif;direction:rtl}'+
+'#sxo{position:fixed;inset:0;z-index:2147482000;background:rgba(31,29,32,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .4s}#sxo.on{opacity:1;pointer-events:auto}'+
+'#sxd{position:fixed;top:0;bottom:0;right:0;z-index:2147482001;width:min(88vw,400px);background:#FFCED1;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 40px rgba(0,0,0,.25)}#sxd.on{transform:none}'+
+'#sxd .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(82,30,38,.12);background:#FFE6E7}#sxd .hd img{height:40px}'+
+'#sxd .x{width:44px;height:44px;border-radius:50%;border:0;background:#FFCED1;color:#521E26;font-size:22px;cursor:pointer}'+
+'#sxd .srch{margin:14px 16px 6px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:30px;padding:0 14px;border:1.5px solid rgba(82,30,38,.15)}'+
+'#sxd .srch input{flex:1;border:0;outline:0;height:46px;font:16px Tajawal,sans-serif;background:none;color:#1F1D20}#sxd .srch svg{width:20px;fill:none;stroke:#521E26;stroke-width:1.8}'+
+'#sxd nav{flex:1;overflow-y:auto;padding:6px 10px 20px}#sxd .grp{font-family:Alexandria,sans-serif;font-size:12.5px;color:#AE4252;margin:16px 8px 6px}'+
+'#sxd .mi{box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:6px 8px;border:0;background:none;border-radius:16px;color:#521E26;font-family:Alexandria,sans-serif;font-weight:600;font-size:15.5px;text-align:start;text-decoration:none;opacity:0;transform:translateX(20px);cursor:pointer}'+
+'#sxd.on .mi{animation:sxIn .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d)*45ms + .15s)}@keyframes sxIn{to{opacity:1;transform:none}}'+
+'#sxd .mi:hover{background:#FFE6E7}#sxd .mi .l{flex:1}#sxd .mi .l small{display:block;font-family:Tajawal,sans-serif;font-weight:400;font-size:12.5px;color:#8a5a62}'+
+'#sxd .mi .th{width:46px;height:46px;border-radius:14px;background:#FFE6E7;display:grid;place-items:center;overflow:hidden;flex:none;border:1px dashed rgba(198,178,146,.9)}#sxd .mi .th img{height:44px;width:auto}'+
+'#sxd .mi .th.n{font-family:Oswald,sans-serif;font-size:18px;color:#fff;border:0}#sxd .mi .bd2{font-family:Tajawal,sans-serif;font-size:11px;background:#AE4252;color:#fff;border-radius:10px;padding:2px 8px;margin-inline-start:8px}'+
+'#sxd .mi .ch{width:22px;height:22px;transition:transform .3s;fill:none;stroke:#8a5a62;stroke-width:2}#sxd .mi.op .ch{transform:rotate(-90deg)}'+
+'#sxd .sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}#sxd .sub.op{grid-template-rows:1fr}#sxd .sub>div{overflow:hidden;display:flex;flex-wrap:wrap;gap:8px;padding:0 66px 0 8px}#sxd .sub.op>div{padding-bottom:10px}'+
+'#sxd .sub a{background:#fff;border:1px solid rgba(82,30,38,.15);border-radius:20px;padding:7px 14px;font-size:13.5px;color:#521E26;text-decoration:none}'+
+'#sxd .ft2{padding:14px 18px;background:#521E26;color:#f1d9dc;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}#sxd .ft2 a{color:inherit;text-decoration:none}#sxd .ft2 b{color:#C6B292;font-family:Alexandria,sans-serif;font-weight:600}';
+function url(h){if(h==='@acc')return base()+'/account/orders';if(h==='@size')return G+'#top';if(/^https?:/.test(h))return h;return G+h}
+function build(){
+ if(document.getElementById('sxd'))return;
+ var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+ var chev='<svg class="ch" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>',d=0;
+ var nav=M.map(function(m){if(m.length===1)return '<div class="grp">'+m[0]+'</div>';d++;
+  var k=m[0],n=m[1],sub=m[2],subs=m[3],href=m[4],ex=m[5],num=k[0]==='n',ic=k[0]==='i';
+  var th=num?'<span class="th n" style="background:'+ex+'">'+k.slice(1)+'</span>':ic?'<span class="th"><img src="'+IMG+'icon.png" alt="" style="height:24px"></span>':'<span class="th"><img src="'+IMG+k+'.webp" alt=""></span>';
+  var u=url(href),ext=/^https?:\/\/wa\.me/.test(u);
+  var inner=th+'<span class="l">'+n+(ex===1?'<span class="bd2">جديد</span>':'')+(sub?'<small>'+sub+'</small>':'')+'</span>'+chev;
+  if(subs)return '<button class="mi" style="--d:'+d+'">'+inner+'</button><div class="sub"><div><a href="'+u+'"><b>عرض الكل</b></a>'+subs.map(function(x){return '<a href="'+u+'">'+x+'</a>'}).join('')+'</div></div>';
+  return '<a class="mi" style="--d:'+d+'" href="'+u+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+inner+'</a>'}).join('');
+ var o=document.createElement('div');o.id='sxo';
+ var w=document.createElement('aside');w.id='sxd';w.setAttribute('aria-label','القائمة');
+ w.innerHTML='<div class="hd"><img src="'+IMG+'sialo_logo.png" alt="SIALO سيالو"><button class="x" aria-label="إغلاق">✕</button></div>'+
+ '<form class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg><input name="q" placeholder="دوري على قطعة، رقم، أو لون"></form>'+
+ '<nav>'+nav+'</nav><div class="ft2"><a href="https://wa.me/966563854969" target="_blank" rel="noopener">تحتاجين مساعدة؟ <b>واتساب 0563854969</b></a><span>SiaLo.ksa@</span></div>';
+ document.body.appendChild(o);document.body.appendChild(w);
+ var close=function(){w.classList.remove('on');o.classList.remove('on');document.documentElement.style.overflow=''};
+ o.onclick=close;w.querySelector('.x').onclick=close;
+ w.querySelector('form').onsubmit=function(e){e.preventDefault();var q=this.q.value.trim();if(q)location.href=base()+'/search?q='+encodeURIComponent(q)};
+ [].forEach.call(w.querySelectorAll('button.mi'),function(b){b.onclick=function(){b.classList.toggle('op');b.nextElementSibling.classList.toggle('op')}});
+ window.sialoOpenMenu=function(){w.classList.remove('on');void w.offsetWidth;w.classList.add('on');o.classList.add('on');document.documentElement.style.overflow='hidden'};
+}
+function isBurger(t){return t.closest('.mburger,[href="#mobile-menu"],[data-target="#mobile-menu"],button[aria-label*="القائمة"],button[aria-label*="menu" i],.sicon-menu,.header-btn .sicon-menu')}
+document.addEventListener('click',function(e){var b=isBurger(e.target);if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();build();window.sialoOpenMenu()},true);
+})();
