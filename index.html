@@ -7,7 +7,7 @@
 (function(){if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('emb');try{sessionStorage.setItem('sialoIntro','1')}catch(e){}}})();
 </script>
 <style>
-html.emb #splash,html.emb .bar,html.emb header,html.emb .bnav,html.emb footer,html.emb #drw,html.emb .ovl{display:none!important}
+html.emb #splash,html.emb .bar,html.emb body>header,html.emb .bnav,html.emb #drw,html.emb .ovl{display:none!important}
 html.emb body{padding-bottom:0!important;overflow:hidden}
 html.emb .hx{height:min(185vw,760px)!important;min-height:0!important}
 </style>
@@ -1162,7 +1162,7 @@ document.addEventListener('click',e=>{
  document.body.classList.add('ready');try{var sp=document.getElementById('splash');sp&&sp.remove()}catch(e){}
  var last=0;function send(){var h=document.documentElement.scrollHeight;if(Math.abs(h-last)>2){last=h;parent.postMessage({sialoH:h},'*')}}
  try{new ResizeObserver(send).observe(document.body)}catch(e){setInterval(send,800)}addEventListener('load',send);setTimeout(send,300);setInterval(send,2000);
- document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#c-"],a[href^="#t-"],a[href="#account"]');if(!a)return;
+ document.addEventListener('click',function(e){var ex=e.target.closest('a[href^="http"],a[href^="tel:"]');if(ex){ex.target='_top';return}var a=e.target.closest('a[href^="#c-"],a[href^="#t-"],a[href="#account"]');if(!a)return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var u=location.href.split('?')[0].split('#')[0]+a.getAttribute('href');
   var x=document.createElement('a');x.href=u;x.target='_top';document.body.appendChild(x);x.click();x.remove()},true);
 })();
