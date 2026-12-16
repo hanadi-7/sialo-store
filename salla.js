@@ -120,5 +120,19 @@ function build(){
  window.sialoOpenMenu=function(){w.classList.remove('on');void w.offsetWidth;w.classList.add('on');o.classList.add('on');document.documentElement.style.overflow='hidden'};
 }
 function isBurger(t){return t.closest('.mburger,[href="#mobile-menu"],[data-target="#mobile-menu"],button[aria-label*="القائمة"],button[aria-label*="menu" i],.sicon-menu,.header-btn .sicon-menu')}
+
+/* شريط أقسام سيالو + زر القائمة (للكمبيوتر والجوال) */
+function navBar(){
+ if(document.getElementById('sxnav'))return;var hd=document.querySelector('header');if(!hd)return;
+ var st=document.createElement('style');st.textContent='#sxnav{direction:rtl;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:8px 14px;background:#FFE6E7;border-top:1px solid rgba(82,30,38,.12);border-bottom:1px solid rgba(82,30,38,.12);font-family:Alexandria,Tajawal,sans-serif}#sxnav a,#sxnav button{color:#521E26;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:30px;border:0;background:none;cursor:pointer;white-space:nowrap}#sxnav a:hover,#sxnav button:hover{background:#FFCED1}#sxnav .mb{display:flex;align-items:center;gap:6px;background:#521E26;color:#FFE6E7}#sxnav .mb:hover{background:#AE4252}#sxnav .lk{opacity:.55}#sxnav .nw{color:#AE4252}@media(max-width:1023px){#sxnav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#sxnav::-webkit-scrollbar{display:none}}';
+ document.head.appendChild(st);
+ var n=document.createElement('nav');n.id='sxnav';n.setAttribute('aria-label','أقسام سيالو');
+ var items=[['☰ القائمة','@menu'],['تيشيرتات وبلوزات','#c-lace'],['بناطيل رياضية','#c-leggings'],['هوديات وجاكيتات','#c-hoodies'],['أطقم جاهزة','#c-sets'],['وصل حديثاً','#c-new','nw'],['فريق 23','#t-23'],['فريق 90','#t-90'],['فريق 74','#t-74'],['فريق 98','#t-98'],['الملابس الطبية 🔒','#c-medical','lk']];
+ n.innerHTML=items.map(function(i){return i[1]==='@menu'?'<button class="mb" type="button">'+i[0]+'</button>':'<a class="'+(i[2]||'')+'" href="'+url(i[1])+'">'+i[0]+'</a>'}).join('');
+ hd.appendChild(n);
+ n.querySelector('.mb').onclick=function(e){e.preventDefault();build();window.sialoOpenMenu()};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',navBar);else navBar();
+setTimeout(navBar,1500);
 document.addEventListener('click',function(e){var b=isBurger(e.target);if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();build();window.sialoOpenMenu()},true);
 })();
