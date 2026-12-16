@@ -17,9 +17,12 @@ function run(){
  if(h&&h.parentNode&&!main.contains(h))h.parentNode.insertBefore(w,h.nextSibling);else main.insertBefore(w,main.firstChild);
  [].forEach.call(main.querySelectorAll('section.s-block, .s-block, salla-slider.home-slider'),function(x){if(!w.contains(x))x.style.display='none'});
  var fs=document.createElement('style');fs.textContent='footer.store-footer,.store-footer,body>footer{display:none!important}';document.head.appendChild(fs);
- addEventListener('message',function(e){if(e.data&&e.data.sialoH&&String(e.origin).indexOf('github.io')>-1){f.style.height=Math.ceil(e.data.sialoH)+'px'}});
+ addEventListener('message',function(e){if(e.source===f.contentWindow&&e.data&&e.data.sialoH){f.style.height=Math.ceil(e.data.sialoH)+'px'}});
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+function sxReady(){document.documentElement.classList.add('sx-ready')}
+function run2(){try{run()}catch(e){}setTimeout(sxReady,120)}
+setTimeout(sxReady,3500);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run2);else run2();
 })();
 
 /* SIALO — افتتاحية الشعار لمتجر سلة
