@@ -94,7 +94,8 @@ var css='#sxd,#sxo{font-family:Tajawal,sans-serif;direction:rtl}'+
 '#sxd .sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}#sxd .sub.op{grid-template-rows:1fr}#sxd .sub>div{overflow:hidden;display:flex;flex-wrap:wrap;gap:8px;padding:0 66px 0 8px}#sxd .sub.op>div{padding-bottom:10px}'+
 '#sxd .sub a{background:#fff;border:1px solid rgba(82,30,38,.15);border-radius:20px;padding:7px 14px;font-size:13.5px;color:#521E26;text-decoration:none}'+
 '#sxd .ft2{padding:14px 18px;background:#521E26;color:#f1d9dc;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}#sxd .ft2 a{color:inherit;text-decoration:none}#sxd .ft2 b{color:#C6B292;font-family:Alexandria,sans-serif;font-weight:600}';
-function url(h){if(h==='@acc')return base()+'/account/orders';if(h==='@size')return G+'#top';if(/^https?:/.test(h))return h;return G+h}
+var Q={'#c-lace':'تيشيرت','#c-leggings':'بنطلون','#c-hoodies':'هودي','#c-sets':'طقم','#t-23':'23','#t-90':'90','#t-74':'74','#t-98':'98'};
+function url(h){var b=location.origin+base();if(h==='@acc')return b+'/account/orders';if(h==='@size')return 'https://wa.me/966563854969?text='+encodeURIComponent('أبي أعرف مقاسي');if(/^https?:/.test(h))return h;if(h==='#c-medical'||h==='#c-shoes')return 'javascript:void 0';if(Q[h])return b+'/search?q='+encodeURIComponent(Q[h]);return b+'/'}
 function build(){
  if(document.getElementById('sxd'))return;
  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);

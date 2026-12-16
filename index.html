@@ -1151,19 +1151,24 @@ document.addEventListener('click',e=>{
    let n=b.dataset.add;if(!n||n==='1'){const box=b.closest('.pc,.look,.cz,.spot,.fcard,.stage');n=box&&(box.querySelector('h3,#sName,#czT')||{}).textContent}
    const im=b.closest('.pc,.spot')&&b.closest('.pc,.spot').querySelector('img[src*="_f.webp"],img[src*="_b.webp"],img[src*="d_heart"]');const fid=im&&(im.getAttribute('src').match(/img\/(\w+?)_(f|b)\.webp/)||[])[1];const id=PID[fid]||PID[find(n)]||(im&&/d_heart/.test(im.src)?PID.l_heart:null);const czId=b.closest('.cz')&&document.querySelector('#czT')?PID[find(document.querySelector('#czT').textContent)]:null;
    const pid=id||czId;tip('نفتح لك القطعة في متجر سيالو 🤍');go(pid?SL+'x/p'+pid:SL);return}
- const c=e.target.closest('#cartBtn,#bnCart');if(c){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();go(SL+'cart');return}
- const ac=e.target.closest('a[href="#account"]');if(ac){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();go(SL+'account/orders');return}
+ const emb=document.documentElement.classList.contains('emb');let ST='https://elinorsaa.com';try{const o=new URL(document.referrer).origin;if(/elinorsaa|salla/.test(o))ST=o}catch(_){}
+ const c=e.target.closest('#cartBtn,#bnCart');if(c){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();go(emb?ST+'/cart':SL+'cart');return}
+ const ac=e.target.closest('a[href="#account"]');if(ac){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();go(emb?ST+'/account/orders':SL+'account/orders');return}
 },true);
 })();
 </script>
 <script>
 /* تضمين: إرسال الارتفاع لسلة + فتح الأقسام في صفحة كاملة */
 (function(){if(!document.documentElement.classList.contains('emb'))return;
+ var ST=(function(){try{return new URL(document.referrer).origin}catch(e){return 'https://elinorsaa.com'}})();if(!/elinorsaa|salla/.test(ST))ST='https://elinorsaa.com';
  document.body.classList.add('ready');try{var sp=document.getElementById('splash');sp&&sp.remove()}catch(e){}
  var last=0;function send(){var h=document.documentElement.scrollHeight;if(Math.abs(h-last)>2){last=h;parent.postMessage({sialoH:h},'*')}}
  try{new ResizeObserver(send).observe(document.body)}catch(e){setInterval(send,800)}addEventListener('load',send);setTimeout(send,300);setInterval(send,2000);
  document.addEventListener('click',function(e){var ex=e.target.closest('a[href^="http"],a[href^="tel:"]');if(ex){ex.target='_top';return}var a=e.target.closest('a[href^="#c-"],a[href^="#t-"],a[href="#account"]');if(!a)return;
-  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var u=location.href.split('?')[0].split('#')[0]+a.getAttribute('href');
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var h=a.getAttribute('href').slice(1);
+  if(h==='c-medical'||h==='c-shoes'){return}
+  var Q={'c-lace':'تيشيرت','c-leggings':'بنطلون','c-hoodies':'هودي','c-sets':'طقم','t-23':'23','t-90':'90','t-74':'74','t-98':'98'};
+  var u=h==='account'?ST+'/account/orders':Q[h]?ST+'/search?q='+encodeURIComponent(Q[h]):ST+'/';
   var x=document.createElement('a');x.href=u;x.target='_top';document.body.appendChild(x);x.click();x.remove()},true);
 })();
 </script>
