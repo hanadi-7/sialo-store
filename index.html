@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>window.__ST=(function(){var d='https://elinorsaa.com';try{var q=new URLSearchParams(location.search).get('st');if(q&&/^https:\/\/([a-z0-9-]+\.)*(elinorsaa\.com|salla\.sa)(\/[A-Za-z0-9_-]+)?$/.test(q))return q}catch(e){}try{var r=new URL(document.referrer);if(/salla\.sa$/.test(r.hostname)){var p=r.pathname.split('/')[1];return r.origin+(p?'/'+p:'')}if(/elinorsaa/.test(r.hostname))return r.origin}catch(e){}return d})();</script>
+
 <meta charset="utf-8">
 <script>
 /* وضع التضمين داخل سلة: ?embed=1 */
@@ -1154,7 +1156,7 @@ const find=n=>{n=(n||'').replace(/^الطقم:\s*/,'').split(' + ')[0].trim();if
 const go=u=>{const a=document.createElement('a');a.href=u;a.target=document.documentElement.classList.contains('emb')?'_top':'_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
 const tip=t=>{try{const d=document.createElement('div');d.className='toast on';d.textContent=t;d.style.cssText='opacity:1;transform:translate(50%,0)';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}catch(e){}};
 const NEWID={"380549194": 377633662, "1600867008": 773559444, "1985837712": 1439552150, "2122294104": 1303161550, "607731540": 1767303368, "1433913730": 353900234, "555555442": 291561265, "2131477791": 251083836, "792084156": 1490836285, "106946946": 1556922129, "1909496180": 2021063955, "710775661": 1138915615, "614961998": 720471929, "474893947": 81700474, "508009589": 545317956, "117788442": 19230369, "193867785": 1392741794, "826919941": 2125843372, "221133104": 1600796297, "79090733": 691492234, "114172639": 2065462411, "13005001": 1646498549, "1414306033": 1007202806, "1484614821": 1538457584, "1269674831": 171809246, "1720076147": 63760089, "901006040": 1571358170, "745105853": 202682112, "1056650618": 1509019137, "458374912": 96144387, "1077372267": 1050036590, "495868654": 1515747176, "129438215": 100906346, "1159899657": 1407767659};
-const emb=document.documentElement.classList.contains('emb');let ST='https://elinorsaa.com';try{const o=new URL(document.referrer).origin;if(/elinorsaa|salla/.test(o))ST=o}catch(_){}
+const emb=document.documentElement.classList.contains('emb');let ST=window.__ST;
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-add]');
  if(b){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
@@ -1169,7 +1171,7 @@ document.addEventListener('click',e=>{
 <script>
 /* تضمين: إرسال الارتفاع لسلة + فتح الأقسام في صفحة كاملة */
 (function(){if(!document.documentElement.classList.contains('emb'))return;
- var ST=(function(){try{return new URL(document.referrer).origin}catch(e){return 'https://elinorsaa.com'}})();if(!/elinorsaa|salla/.test(ST))ST='https://elinorsaa.com';
+ var ST=window.__ST;
  document.body.classList.add('ready');try{var sp=document.getElementById('splash');sp&&sp.remove()}catch(e){}
  var last=0;function send(){var h=document.documentElement.scrollHeight;if(Math.abs(h-last)>2){last=h;parent.postMessage({sialoH:h},'*')}}
  try{new ResizeObserver(send).observe(document.body)}catch(e){setInterval(send,800)}addEventListener('load',send);setTimeout(send,300);setInterval(send,2000);
@@ -1181,7 +1183,7 @@ document.addEventListener('click',e=>{
 </script>
 <script>
 document.addEventListener('click',function(e){var b=e.target.closest('[data-set]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var k='s-'+b.dataset.set;
- if(document.documentElement.classList.contains('emb')){var ST='https://elinorsaa.com';try{var o=new URL(document.referrer).origin;if(/elinorsaa|salla/.test(o))ST=o}catch(_){}var a=document.createElement('a');a.href=ST+'/#'+k;a.target='_top';document.body.appendChild(a);a.click();a.remove()}else location.hash=k},true);
+ if(document.documentElement.classList.contains('emb')){var ST=window.__ST;var a=document.createElement('a');a.href=ST+'/#'+k;a.target='_top';document.body.appendChild(a);a.click();a.remove()}else location.hash=k},true);
 </script>
 </body>
 </html>

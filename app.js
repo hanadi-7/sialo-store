@@ -11,7 +11,7 @@ function run(){
  var st=document.createElement('style');st.textContent='#sialoWrap{width:100%;background:#FFCED1;line-height:0}#sialoFrame{width:100%;border:0;display:block;height:1400px;transition:height .25s}';document.head.appendChild(st);
  var w=document.createElement('div');w.id='sialoWrap';
  var f=document.createElement('iframe');f.id='sialoFrame';f.title='SIALO';f.loading='eager';f.setAttribute('allow','autoplay; fullscreen');
- f.src=SITE+'?embed=1';w.appendChild(f);
+ f.src=SITE+'?embed=1&st='+encodeURIComponent(location.origin+base());w.appendChild(f);
  var h=document.querySelector('header,.store-header');
  var main=document.querySelector('main')||document.querySelector('.app-inner')||document.body;
  if(h&&h.parentNode&&!main.contains(h))h.parentNode.insertBefore(w,h.nextSibling);else main.insertBefore(w,main.firstChild);
@@ -180,7 +180,7 @@ function show(key){var s=S[key]||(/^s-\d+$/.test(key)?['طقم جاهز']:null);
   w.querySelector('.bk').onclick=function(){if(history.length>1&&window.__sxPushed){history.back()}else{location.hash=''}};
   w.querySelector('.mn').onclick=function(){var b=document.querySelector('#sxnav .mb');if(b)b.click()};
   window.addEventListener('message',function(e){var f=w.querySelector('iframe');if(f&&e.source===f.contentWindow&&e.data&&e.data.sialoH){f.style.height=e.data.sialoH+'px'}});}
- var sc=w.querySelector('.sc');sc.innerHTML='<iframe title="'+s[0]+'" src="https://hanadi-7.github.io/sialo-store/?embed=1&view=1&t='+Math.floor(Date.now()/60000)+'#'+key+'" scrolling="no"></iframe>';sc.scrollTop=0;
+ var sc=w.querySelector('.sc');sc.innerHTML='<iframe title="'+s[0]+'" src="https://hanadi-7.github.io/sialo-store/?embed=1&view=1&st='+encodeURIComponent(location.origin+base())+'&t='+Math.floor(Date.now()/60000)+'#'+key+'" scrolling="no"></iframe>';sc.scrollTop=0;
  window.__sxPushed=true;w.classList.remove('on');void w.offsetWidth;w.classList.add('on');document.documentElement.style.overflow='hidden';
 }
 function route(){var d=document.getElementById('sxd'),o=document.getElementById('sxo');if(d){d.classList.remove('on');o&&o.classList.remove('on');document.documentElement.style.overflow=''}var h=(location.hash||'').slice(1);if(S[h]||/^s-\d+$/.test(h)){show(h);return true}var w=document.getElementById('sxsec');if(w&&w.classList.contains('on')){w.classList.remove('on');document.documentElement.style.overflow='';setTimeout(function(){if(!w.classList.contains('on'))w.querySelector('.sc').innerHTML=''},650)}return false}
