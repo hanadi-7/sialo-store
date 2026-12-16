@@ -170,14 +170,14 @@ function base(){var p=location.pathname.split('/').filter(Boolean);return (locat
 function hide(on){var m=document.querySelector('main')||document.querySelector('.store-content')||document.querySelector('#app');var kids=document.body.children;for(var i=0;i<kids.length;i++){var k=kids[i];if(k.tagName==='HEADER'||k.id==='sxsec'||k.id==='sxd'||k.id==='sxo'||k.tagName==='SCRIPT'||k.tagName==='STYLE'||k.tagName==='FOOTER')continue;if(k.querySelector&&k.querySelector('header'))continue;k.style.display=on?'none':''}}
 function card(p,i){var id=p.id,img=(p.image&&p.image.url)||((p.images||[])[0]||{}).url||'',out=p.is_out_of_stock||p.is_available===false;
  return '<a class="pc'+(out?' out':'')+'" style="animation-delay:'+(i*60)+'ms" href="'+(p.url||(base()+'/x/p'+id))+'"><div class="im">'+(img?'<img loading="lazy" src="'+img+'" alt="">':'')+'</div><div class="tx"><h3>'+(NM[id]||p.name)+'</h3><div class="pr">'+(p.price||p.regular_price)+' <small>ر.س</small></div><span class="bt">'+(out?'نفدت الكمية':'اختاري مقاسك')+'</span></div></a>'}
-function show(key){var s=S[key];if(!s)return;var w=document.getElementById('sxsec');
+function show(key){var s=S[key]||(/^s-\d+$/.test(key)?['طقم جاهز']:null);if(!s)return;var w=document.getElementById('sxsec');
  if(!w){var st=document.createElement('style');st.textContent='#sxsec{background:#FFCED1;min-height:70vh}#sxsec iframe{display:block;width:100%;border:0;min-height:80vh}';document.head.appendChild(st);w=document.createElement('section');w.id='sxsec';var hd=document.querySelector('header');if(hd&&hd.nextSibling)hd.parentNode.insertBefore(w,hd.nextSibling);else document.body.appendChild(w)}
  hide(true);w.style.display='';window.scrollTo(0,0);
  w.innerHTML='<iframe title="'+s[0]+'" src="https://hanadi-7.github.io/sialo-store/?embed=1&view=1&t='+Math.floor(Date.now()/60000)+'#'+key+'" scrolling="no"></iframe>';
  var f=w.querySelector('iframe');
  window.addEventListener('message',function(e){if(e.source===f.contentWindow&&e.data&&e.data.sialoH){f.style.height=e.data.sialoH+'px'}});
 }
-function route(){var d=document.getElementById('sxd'),o=document.getElementById('sxo');if(d){d.classList.remove('on');o&&o.classList.remove('on');document.documentElement.style.overflow=''}var h=(location.hash||'').slice(1);if(S[h]){show(h);return true}var w=document.getElementById('sxsec');if(w&&w.style.display!=='none'){w.style.display='none';hide(false)}return false}
+function route(){var d=document.getElementById('sxd'),o=document.getElementById('sxo');if(d){d.classList.remove('on');o&&o.classList.remove('on');document.documentElement.style.overflow=''}var h=(location.hash||'').slice(1);if(S[h]||/^s-\d+$/.test(h)){show(h);return true}var w=document.getElementById('sxsec');if(w&&w.style.display!=='none'){w.style.display='none';hide(false)}return false}
 window.addEventListener('hashchange',route);
 var tries=0;(function wait(){if(document.querySelector('header')&&(window.salla&&salla.api)||tries++>40){route()}else setTimeout(wait,150)})();
 })();

@@ -1008,12 +1008,13 @@ const cv=$('#cv');let list=[],subSel='الكل';
 const draw=()=>{let l=subSel==='الكل'?list:list.filter(x=>x[5]===subSel);const so=$('#cvSort')?.value;if(so==='lo')l=[...l].sort((a,b)=>a[2]-b[2]);if(so==='hi')l=[...l].sort((a,b)=>b[2]-a[2]);
  $('#cvGrid').innerHTML=l.map(pcard).join('');$('#cvCnt').textContent=l.length+' قطعة';};
 const openCV=h=>{let meta,img;
- if(h.startsWith('t-')){const t=h.slice(2);list=P.filter(x=>x[6]===t);meta=['فريق '+t,TC[t][1]+' · كل الألوان',TC[t][0],t+' · '+TC[t][1]];img='x_'+(t==='23'?'red23':t==='90'?'pink90':t==='98'?'green98':'teal23');}
+ if(h.startsWith('s-')){const L=looks[+h.slice(2)];if(!L)return;list=P.filter(x=>x[1]===L[1]||x[1]===L[2]);meta=['طقم جاهز',L[1]+' + '+L[2],'#521E26','SET · طقم'];img=L[0];}
+ else if(h.startsWith('t-')){const t=h.slice(2);list=P.filter(x=>x[6]===t);meta=['فريق '+t,TC[t][1]+' · كل الألوان',TC[t][0],t+' · '+TC[t][1]];img='x_'+(t==='23'?'red23':t==='90'?'pink90':t==='98'?'green98':'teal23');}
  else{const k=h.slice(2);const c=C[k];if(!c)return;if(k==='new')list=P.filter(x=>x[4]==='lace'||x[4]==='crop').slice(0,10);else if(k==='sets'){list=[];}else list=P.filter(x=>x[4]===catKey[k]);meta=[c[1],c[2],c[3],c[4]];img=c[0];}
  $('#cvSpot').style.display=h==='c-leggings'?'':'none';$('#cvHero').style.setProperty('--bg',meta[2]);$('#cvH').textContent=meta[0];$('#cvP').textContent=meta[1];$('#cvSm').textContent='الرئيسية ‹ '+meta[0];$('#cvGw').textContent=meta[3];$('#cvImg').src='img/'+img+'.webp';
  const subs=[...new Set(list.map(x=>x[5]).filter(Boolean))];subSel=subs.includes(pend)?pend:'الكل';pend='';
  $('#cvFil').innerHTML=(subs.length>1?['الكل',...subs].map(x=>`<button class="${x===subSel?'on':''}">${x}</button>`).join(''):'')+'<select id="cvSort" aria-label="الترتيب"><option value="">الأحدث</option><option value="lo">السعر: الأقل</option><option value="hi">السعر: الأعلى</option></select>';
- if(h==='c-sets'){$('#cvGrid').innerHTML=looks.map(([i,a,b],k)=>`<div class="look" style="width:auto"><img src="img/${i}.webp" alt="${a} مع ${b}"><div class="ov"><div class="it"><span>${a}</span></div><div class="it"><span>${b}</span></div><button class="add" data-add="الطقم: ${a} + ${b}">أضيفي الطقم</button></div></div>`).join('');$('#cvCnt').textContent=looks.length+' أطقم';}else draw();
+ if(h==='c-sets'){$('#cvGrid').innerHTML=looks.map(([i,a,b],k)=>`<div class="look" style="width:auto"><img src="img/${i}.webp" alt="${a} مع ${b}"><div class="ov"><div class="it"><span>${a}</span></div><div class="it"><span>${b}</span></div><button class="add" data-set="${k}">شوفي الطقم</button></div></div>`).join('');$('#cvCnt').textContent=looks.length+' أطقم';}else draw();
  $('#cvOther').innerHTML=Object.entries(C).filter(([k])=>'c-'+k!==h).map(([k,c])=>`<a href="#c-${k}">${c[1]}</a>`).join('')+Object.keys(TC).filter(t=>'t-'+t!==h).map(t=>`<a href="#t-${t}">فريق ${t}</a>`).join('');
  cv.scrollTop=0;cv.classList.add('on');cv.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
 const closeCV=()=>{cv.classList.remove('on');cv.setAttribute('aria-hidden','true');if(!drw.classList.contains('on'))document.body.style.overflow=''};
@@ -1024,7 +1025,7 @@ const openMV=k=>{const d=MV[k];$('#mvT').textContent=d[0];$('#mvH').innerHTML=d[
 const closeMV=()=>{mv.classList.remove('on');mv.setAttribute('aria-hidden','true')};
 const route=()=>{let h=location.hash.slice(1);if(h==='medical')h='c-medical';
  if(h==='c-medical'||h==='c-shoes'){closeM();closeCV();openMV(h.slice(2));return}
- closeMV();if(/^(c|t)-/.test(h)){closeM();openCV(h)}else{closeCV();document.body.style.overflow=''}};
+ closeMV();if(/^(c|t|s)-/.test(h)){closeM();openCV(h)}else{closeCV();document.body.style.overflow=''}};
 addEventListener('hashchange',route);route();
 
 let homeY=0;addEventListener('hashchange',()=>{},true);
@@ -1177,6 +1178,10 @@ document.addEventListener('click',e=>{
   var u=h==='account'?ST+'/account/orders':ST+'/#'+h;
   var x=document.createElement('a');x.href=u;x.target='_top';document.body.appendChild(x);x.click();x.remove()},true);
 })();
+</script>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('[data-set]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var k='s-'+b.dataset.set;
+ if(document.documentElement.classList.contains('emb')){var ST='https://elinorsaa.com';try{var o=new URL(document.referrer).origin;if(/elinorsaa|salla/.test(o))ST=o}catch(_){}var a=document.createElement('a');a.href=ST+'/#'+k;a.target='_top';document.body.appendChild(a);a.click();a.remove()}else location.hash=k},true);
 </script>
 </body>
 </html>
