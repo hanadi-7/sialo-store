@@ -63,6 +63,7 @@ var t=setTimeout(open,3900);d.querySelector('button').onclick=function(){clearTi
 var G='https://hanadi-7.github.io/sialo-store/',IMG=G+'img/';
 function base(){var p=location.pathname.split('/').filter(Boolean);return (location.hostname==='salla.sa'&&p[0])?'/'+p[0]:''}
 var M=[['الأقسام'],
+ ['i_home','الرئيسية','الصفحة الأولى للمتجر',null,'@home'],
  ['c_lace','تيشيرتات وبلوزات','بأرقام 23 · 90 · 74 · 98',['23','90','98','74','بولو','أوفر سايز'],'#c-lace'],
  ['c_leg','بناطيل رياضية','سيملس، شبك متقاطع، والمزيد',['سيملس','شبك متقاطع','قصّات انسيابية'],'#c-leggings'],
  ['c_hood','هوديات وجاكيتات','خفيفة وشفافة',['هوديات','جاكيتات'],'#c-hoodies'],
@@ -99,7 +100,7 @@ var css='#sxd,#sxo{font-family:Tajawal,sans-serif;direction:rtl}'+
 '#sxd .sub a{background:#fff;border:1px solid rgba(82,30,38,.15);border-radius:20px;padding:7px 14px;font-size:13.5px;color:#521E26;text-decoration:none}'+
 '#sxd .ft2{padding:14px 18px;background:#521E26;color:#f1d9dc;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}#sxd .ft2 a{color:inherit;text-decoration:none}#sxd .ft2 b{color:#C6B292;font-family:Alexandria,sans-serif;font-weight:600}';
 var Q={'#c-lace':'تيشيرت','#c-leggings':'بنطلون','#c-hoodies':'هودي','#c-sets':'طقم','#t-23':'23','#t-90':'90','#t-74':'74','#t-98':'98'};
-function url(h){var b=location.origin+base();if(h==='@acc')return b+'/account/orders';if(h==='@size')return 'https://wa.me/966563854969?text='+encodeURIComponent('أبي أعرف مقاسي');if(/^https?:/.test(h))return h;if(h.charAt(0)==='#')return b+'/'+h;return b+'/'}
+function url(h){var b=location.origin+base();if(h==='@home')return b+'/';if(h==='@acc')return b+'/account/orders';if(h==='@size')return 'https://wa.me/966563854969?text='+encodeURIComponent('أبي أعرف مقاسي');if(/^https?:/.test(h))return h;if(h.charAt(0)==='#')return b+'/'+h;return b+'/'}
 function build(){
  if(document.getElementById('sxd'))return;
  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -131,8 +132,8 @@ function navBar(){
  var st=document.createElement('style');st.textContent='#sxnav{direction:rtl;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:8px 14px;background:#FFE6E7;border-top:1px solid rgba(82,30,38,.12);border-bottom:1px solid rgba(82,30,38,.12);font-family:Alexandria,Tajawal,sans-serif}#sxnav a,#sxnav button{color:#521E26;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:30px;border:0;background:none;cursor:pointer;white-space:nowrap}#sxnav a:hover,#sxnav button:hover{background:#FFCED1}#sxnav .mb{display:flex;align-items:center;gap:6px;background:#521E26;color:#FFE6E7}#sxnav .mb:hover{background:#AE4252}#sxnav .lk{opacity:.55}#sxnav .nw{color:#AE4252}@media(max-width:1023px){#sxnav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#sxnav::-webkit-scrollbar{display:none}}';
  document.head.appendChild(st);
  var n=document.createElement('nav');n.id='sxnav';n.setAttribute('aria-label','أقسام سيالو');
- var items=[['☰ القائمة','@menu'],['تيشيرتات وبلوزات','#c-lace'],['بناطيل رياضية','#c-leggings'],['هوديات وجاكيتات','#c-hoodies'],['أطقم جاهزة','#c-sets'],['وصل حديثاً','#c-new','nw'],['الملابس الطبية 🔒','#c-medical','lk']];
- n.innerHTML=items.map(function(i){return i[1]==='@menu'?'<button class="mb" type="button">'+i[0]+'</button>':'<a class="'+(i[2]||'')+'" href="'+url(i[1])+'">'+i[0]+'</a>'}).join('');
+ var items=[['☰ القائمة','@menu'],['🏠 الرئيسية','@home'],['تيشيرتات وبلوزات','#c-lace'],['بناطيل رياضية','#c-leggings'],['هوديات وجاكيتات','#c-hoodies'],['أطقم جاهزة','#c-sets'],['وصل حديثاً','#c-new','nw'],['الملابس الطبية 🔒','#c-medical','lk']];
+ n.innerHTML=items.map(function(i){return i[1]==='@menu'?'<button class="mb" type="button">'+i[0]+'</button>':'<a class="'+(i[2]||'')+'" href="'+(i[1]==='@home'?location.origin+base()+'/':url(i[1]))+'">'+i[0]+'</a>'}).join('');
  hd.appendChild(n);
  n.querySelector('.mb').onclick=function(e){e.preventDefault();build();window.sialoOpenMenu()};
 }
@@ -184,5 +185,6 @@ function show(key){var s=S[key]||(/^s-\d+$/.test(key)?['طقم جاهز']:null);
 }
 function route(){var d=document.getElementById('sxd'),o=document.getElementById('sxo');if(d){d.classList.remove('on');o&&o.classList.remove('on');document.documentElement.style.overflow=''}var h=(location.hash||'').slice(1);if(S[h]||/^s-\d+$/.test(h)){show(h);return true}var w=document.getElementById('sxsec');if(w&&w.classList.contains('on')){w.classList.remove('on');document.documentElement.style.overflow='';setTimeout(function(){if(!w.classList.contains('on'))w.querySelector('.sc').innerHTML=''},650)}return false}
 window.addEventListener('hashchange',route);
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;try{var u=new URL(a.href);if(u.origin===location.origin&&u.pathname===location.pathname&&!u.hash&&location.hash){e.preventDefault();history.pushState('',document.title,u.pathname+u.search);route();window.scrollTo({top:0,behavior:'smooth'})}}catch(_){}},true);
 var tries=0;(function wait(){if(document.querySelector('header')&&(window.salla&&salla.api)||tries++>40){route()}else setTimeout(wait,150)})();
 })();
