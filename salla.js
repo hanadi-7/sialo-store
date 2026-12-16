@@ -1,3 +1,4 @@
+(function(){if(document.getElementById('sxcss'))return;var l=document.createElement('link');l.id='sxcss';l.rel='stylesheet';l.href='https://hanadi-7.github.io/sialo-store/salla.css?v='+Math.floor(Date.now()/3600000);document.head.appendChild(l)})();
 /* ===== SIALO | ربط تصميم سيالو بمتجر سلة =====
    يُلصق في: تصميم المتجر ← تخصيص النسخة ← </> (تخصيص متقدم) ← JavaScript
    يعرض واجهة سيالو كاملة (بكل التحريكات) في الصفحة الرئيسية، وصفحات المنتجات والسلة والدفع تبقى من سلة. */
