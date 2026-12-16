@@ -1145,13 +1145,14 @@ const N={"بلوزة دانتيل سوداء بياقة بولو 23": "polo23", 
 const find=n=>{n=(n||'').replace(/^الطقم:\s*/,'').split(' + ')[0].trim();if(N[n])return N[n];const k=Object.keys(N).find(k=>k.startsWith(n)||n.startsWith(k)||k.includes(n));return k?N[k]:null};
 const go=u=>{const a=document.createElement('a');a.href=u;a.target=document.documentElement.classList.contains('emb')?'_top':'_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
 const tip=t=>{try{const d=document.createElement('div');d.className='toast on';d.textContent=t;d.style.cssText='opacity:1;transform:translate(50%,0)';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}catch(e){}};
+const NEWID={"380549194": 377633662, "1600867008": 773559444, "1985837712": 1439552150, "2122294104": 1303161550, "607731540": 1767303368, "1433913730": 353900234, "555555442": 291561265, "2131477791": 251083836, "792084156": 1490836285, "106946946": 1556922129, "1909496180": 2021063955, "710775661": 1138915615, "614961998": 720471929, "474893947": 81700474, "508009589": 545317956, "117788442": 19230369, "193867785": 1392741794, "826919941": 2125843372, "221133104": 1600796297, "79090733": 691492234, "114172639": 2065462411, "13005001": 1646498549, "1414306033": 1007202806, "1484614821": 1538457584, "1269674831": 171809246, "1720076147": 63760089, "901006040": 1571358170, "745105853": 202682112, "1056650618": 1509019137, "458374912": 96144387, "1077372267": 1050036590, "495868654": 1515747176, "129438215": 100906346, "1159899657": 1407767659};
+const emb=document.documentElement.classList.contains('emb');let ST='https://elinorsaa.com';try{const o=new URL(document.referrer).origin;if(/elinorsaa|salla/.test(o))ST=o}catch(_){}
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-add]');
  if(b){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
    let n=b.dataset.add;if(!n||n==='1'){const box=b.closest('.pc,.look,.cz,.spot,.fcard,.stage');n=box&&(box.querySelector('h3,#sName,#czT')||{}).textContent}
    const im=b.closest('.pc,.spot')&&b.closest('.pc,.spot').querySelector('img[src*="_f.webp"],img[src*="_b.webp"],img[src*="d_heart"]');const fid=im&&(im.getAttribute('src').match(/img\/(\w+?)_(f|b)\.webp/)||[])[1];const id=PID[fid]||PID[find(n)]||(im&&/d_heart/.test(im.src)?PID.l_heart:null);const czId=b.closest('.cz')&&document.querySelector('#czT')?PID[find(document.querySelector('#czT').textContent)]:null;
-   const pid=id||czId;tip('نفتح لك القطعة في متجر سيالو 🤍');go(pid?SL+'x/p'+pid:SL);return}
- const emb=document.documentElement.classList.contains('emb');let ST='https://elinorsaa.com';try{const o=new URL(document.referrer).origin;if(/elinorsaa|salla/.test(o))ST=o}catch(_){}
+   const pid=id||czId;tip('نفتح لك القطعة في متجر سيالو 🤍');if(emb){const np=NEWID[pid];go(np?ST+'/x/p'+np:ST+'/#c-new')}else go(pid?SL+'x/p'+pid:SL);return}
  const c=e.target.closest('#cartBtn,#bnCart');if(c){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();go(emb?ST+'/cart':SL+'cart');return}
  const ac=e.target.closest('a[href="#account"]');if(ac){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();go(emb?ST+'/account/orders':SL+'account/orders');return}
 },true);
@@ -1166,9 +1167,7 @@ document.addEventListener('click',e=>{
  try{new ResizeObserver(send).observe(document.body)}catch(e){setInterval(send,800)}addEventListener('load',send);setTimeout(send,300);setInterval(send,2000);
  document.addEventListener('click',function(e){var ex=e.target.closest('a[href^="http"],a[href^="tel:"]');if(ex){ex.target='_top';return}var a=e.target.closest('a[href^="#c-"],a[href^="#t-"],a[href="#account"]');if(!a)return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var h=a.getAttribute('href').slice(1);
-  if(h==='c-medical'||h==='c-shoes'){return}
-  var Q={'c-lace':'تيشيرت','c-leggings':'بنطلون','c-hoodies':'هودي','c-sets':'طقم','t-23':'23','t-90':'90','t-74':'74','t-98':'98'};
-  var u=h==='account'?ST+'/account/orders':Q[h]?ST+'/search?q='+encodeURIComponent(Q[h]):ST+'/';
+  var u=h==='account'?ST+'/account/orders':ST+'/#'+h;
   var x=document.createElement('a');x.href=u;x.target='_top';document.body.appendChild(x);x.click();x.remove()},true);
 })();
 </script>

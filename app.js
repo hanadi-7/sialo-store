@@ -96,7 +96,7 @@ var css='#sxd,#sxo{font-family:Tajawal,sans-serif;direction:rtl}'+
 '#sxd .sub a{background:#fff;border:1px solid rgba(82,30,38,.15);border-radius:20px;padding:7px 14px;font-size:13.5px;color:#521E26;text-decoration:none}'+
 '#sxd .ft2{padding:14px 18px;background:#521E26;color:#f1d9dc;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}#sxd .ft2 a{color:inherit;text-decoration:none}#sxd .ft2 b{color:#C6B292;font-family:Alexandria,sans-serif;font-weight:600}';
 var Q={'#c-lace':'تيشيرت','#c-leggings':'بنطلون','#c-hoodies':'هودي','#c-sets':'طقم','#t-23':'23','#t-90':'90','#t-74':'74','#t-98':'98'};
-function url(h){var b=location.origin+base();if(h==='@acc')return b+'/account/orders';if(h==='@size')return 'https://wa.me/966563854969?text='+encodeURIComponent('أبي أعرف مقاسي');if(/^https?:/.test(h))return h;if(h==='#c-medical'||h==='#c-shoes')return 'javascript:void 0';if(Q[h])return b+'/search?q='+encodeURIComponent(Q[h]);return b+'/'}
+function url(h){var b=location.origin+base();if(h==='@acc')return b+'/account/orders';if(h==='@size')return 'https://wa.me/966563854969?text='+encodeURIComponent('أبي أعرف مقاسي');if(/^https?:/.test(h))return h;if(h.charAt(0)==='#')return b+'/'+h;return b+'/'}
 function build(){
  if(document.getElementById('sxd'))return;
  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -136,4 +136,51 @@ function navBar(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',navBar);else navBar();
 setTimeout(navBar,1500);
 document.addEventListener('click',function(e){var b=isBurger(e.target);if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();build();window.sialoOpenMenu()},true);
+})();
+
+/* ===== صفحات أقسام سيالو داخل سلة (منتجات المتجر نفسه) ===== */
+(function(){
+var NM={377633662:'تيشيرت دانتيل ابيض أوفر سايز',773559444:'بلوزة كاجوال بيضاء 74',1439552150:'بلوزة دانتيل سوداء 90 ELEGANCE',1303161550:'بلوزة دانتيل كحلي 90 ELEGANCE',1767303368:'بلوزة دانتيل بيج كريمي 90 ELEGANCE',353900234:'هودي خفيف باللون الوردي',291561265:'هودي خفيف باللون الأخضر الفاتح',251083836:'هودي خفيف باللون الاصفر',1490836285:'هودي خفيف باللون الكحلي',1556922129:'بلوزة دانتيل سوداء بياقة بولو 23',2021063955:'بلوزة نسائية رقم 23',1138915615:'تيشيرت دانتيل بنفسجية بياقة بولو 23',720471929:'جاكيت سماوي بكابيشون سحاب',81700474:'جاكيت بكابيشون أبيض شفاف سحاب',545317956:'جاكيت بكابيشون أسود شفاف سحاب',19230369:'تيشيرت دانتيل كحلي أوفر سايز',1392741794:'تيشيرت جيرسي وردي بدانتيل على الصدر',2125843372:'تيشيرت دانتيل أحمر بنجوم على الأكمام',1600796297:'بنطلون رياضي نسائي أخضر زيتي سيملس بخطوط بارزة',691492234:'بنطلون رياضي نسائي وردي سيملس بخطوط بارزة',2065462411:'بنطلون رياضي نسائي سماوي بقصّات انسيابية',1646498549:'بنطلون رياضي نسائي رمادي فاتح بجيوب جانبية',1007202806:'بنطلون رياضي نسائي أسود بشبك متقاطع',1538457584:'تيشيرت كروب دانتيل فيروزية 74',171809246:'تيشيرت جيرسي خضراء 98 بدانتيل',63760089:'تيشيرت دانتيل بيضاء 23 STAY STRONG',1571358170:'تيشيرت دانتيل وردية 90 ELEGANCE',202682112:'تيشيرت رياضي نسائي من سيالو',1509019137:'تيشيرت رياضي نسائي أبيض من سيالو',96144387:'بنطلون رياضي نسائي رمادي',1050036590:'بنطلون رياضي نسائي بنفسجي',1515747176:'بنطلون رياضي نسائي عنابي',100906346:'بنطلون رياضي نسائي بيج',1407767659:'بنطلون رياضي نسائي أبيض بشبك متقاطع'};
+var TEES=[1138915615,1556922129,2125843372,63760089,2021063955,1571358170,1439552150,1303161550,1767303368,773559444,1538457584,1392741794,171809246,377633662,19230369,202682112,1509019137];
+var LEG=[1007202806,1407767659,1600796297,691492234,2065462411,1646498549,96144387,1050036590,1515747176,100906346];
+var HOOD=[353900234,291561265,251083836,1490836285,720471929,81700474,545317956];
+var S={
+ 'c-lace':['تيشيرتات وبلوزات','دانتيل بأرقام الفِرق 23 · 90 · 74 · 98',TEES,'#AE4252'],
+ 'c-leggings':['بناطيل رياضية','سيملس، شبك متقاطع، وقصّات انسيابية',LEG,'#3b1820'],
+ 'c-hoodies':['هوديات وجاكيتات','خفيفة وشفافة لكل طلعة',HOOD,'#521E26'],
+ 'c-sets':['أطقم جاهزة','نسّقي قطعة فوق وقطعة تحت',TEES.slice(0,6).concat(LEG.slice(0,6)),'#6b2a35'],
+ 'c-new':['وصل حديثاً','آخر ما نزل في سيالو',[63760089,1571358170,171809246,1538457584,1007202806,1407767659,720471929,353900234],'#AE4252'],
+ 't-23':['فريق 23','STAY STRONG',[1138915615,1556922129,2125843372,63760089,2021063955],'#AE4252'],
+ 't-90':['فريق 90','ELEGANCE',[1571358170,1439552150,1303161550,1767303368],'#a08a62'],
+ 't-74':['فريق 74','SIALO',[773559444,1538457584],'#3f8f8a'],
+ 't-98':['فريق 98','JERSEY',[1392741794,171809246],'#2f7a52'],
+ 'c-medical':['الملابس الطبية','',null,'#521E26'],'c-shoes':['الأحذية','',null,'#521E26']};
+var css='#sxsec{direction:rtl;font-family:Tajawal,sans-serif;background:#FFCED1;min-height:70vh;padding-bottom:40px}'+
+'#sxsec .hero{position:relative;color:#fff;padding:46px 20px 40px;text-align:center;overflow:hidden}#sxsec .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 0%,rgba(255,255,255,.18),transparent)}'+
+'#sxsec .hero small{display:block;font-family:Marcellus,serif;letter-spacing:.3em;color:#C6B292;font-size:13px;margin-bottom:8px}#sxsec h1{font-family:Alexandria,sans-serif;font-size:clamp(28px,5vw,46px);margin:0;font-weight:800}#sxsec .hero p{margin:10px 0 0;opacity:.9}'+
+'#sxsec .crumb{max-width:1200px;margin:16px auto 0;padding:0 16px;color:#8a5a62;font-size:13px}#sxsec .crumb a{color:#521E26;text-decoration:none}'+
+'#sxsec .grid{max-width:1200px;margin:18px auto 0;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}@media(min-width:900px){#sxsec .grid{grid-template-columns:repeat(4,1fr);gap:20px}}'+
+'#sxsec .pc{background:#FFE6E7;border-radius:22px;overflow:hidden;text-decoration:none;color:#521E26;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(82,30,38,.08);transition:transform .3s;opacity:0;animation:sxUp .6s forwards}#sxsec .pc:hover{transform:translateY(-4px)}@keyframes sxUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}'+
+'#sxsec .pc .im{aspect-ratio:3/4;background:#fff;display:grid;place-items:center;overflow:hidden}#sxsec .pc .im img{width:100%;height:100%;object-fit:cover}'+
+'#sxsec .pc .tx{padding:12px 14px 14px}#sxsec .pc h3{font-family:Alexandria,sans-serif;font-size:14.5px;margin:0 0 6px;line-height:1.5;min-height:43px}#sxsec .pc .pr{font-family:Oswald,sans-serif;font-size:18px;color:#AE4252}#sxsec .pc .pr small{font-family:Tajawal;font-size:12px;color:#8a5a62}'+
+'#sxsec .pc .bt{margin-top:10px;display:block;text-align:center;background:#521E26;color:#FFE6E7;border-radius:30px;padding:9px;font-weight:700;font-size:13.5px}#sxsec .pc.out .bt{background:#c9b3b6}'+
+'#sxsec .lock{max-width:520px;margin:40px auto;text-align:center;background:#FFE6E7;border-radius:28px;padding:40px 24px;color:#521E26}#sxsec .lock .ic{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;border:2px solid #C6B292;display:grid;place-items:center;font-size:34px}#sxsec .lock a{display:inline-block;margin-top:16px;background:#521E26;color:#fff;border-radius:30px;padding:10px 22px;text-decoration:none}'+
+'#sxsec .ld{grid-column:1/-1;text-align:center;color:#8a5a62;padding:40px}';
+function base(){var p=location.pathname.split('/').filter(Boolean);return (location.hostname==='salla.sa'&&p[0])?'/'+p[0]:''}
+function hide(on){var m=document.querySelector('main')||document.querySelector('.store-content')||document.querySelector('#app');var kids=document.body.children;for(var i=0;i<kids.length;i++){var k=kids[i];if(k.tagName==='HEADER'||k.id==='sxsec'||k.id==='sxd'||k.id==='sxo'||k.tagName==='SCRIPT'||k.tagName==='STYLE'||k.tagName==='FOOTER')continue;if(k.querySelector&&k.querySelector('header'))continue;k.style.display=on?'none':''}}
+function card(p,i){var id=p.id,img=(p.image&&p.image.url)||((p.images||[])[0]||{}).url||'',out=p.is_out_of_stock||p.is_available===false;
+ return '<a class="pc'+(out?' out':'')+'" style="animation-delay:'+(i*60)+'ms" href="'+(p.url||(base()+'/x/p'+id))+'"><div class="im">'+(img?'<img loading="lazy" src="'+img+'" alt="">':'')+'</div><div class="tx"><h3>'+(NM[id]||p.name)+'</h3><div class="pr">'+(p.price||p.regular_price)+' <small>ر.س</small></div><span class="bt">'+(out?'نفدت الكمية':'اختاري مقاسك')+'</span></div></a>'}
+function show(key){var s=S[key];if(!s)return;var w=document.getElementById('sxsec');
+ if(!w){var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);w=document.createElement('section');w.id='sxsec';var hd=document.querySelector('header');(hd&&hd.parentNode===document.body?hd:document.body.firstChild);if(hd&&hd.nextSibling)hd.parentNode.insertBefore(w,hd.nextSibling);else document.body.appendChild(w)}
+ hide(true);w.style.display='';window.scrollTo(0,0);
+ var head='<div class="hero" style="background:linear-gradient(135deg,'+s[3]+',#1F1D20)"><small>SIALO · سيالو</small><h1>'+s[0]+'</h1>'+(s[1]?'<p>'+s[1]+'</p>':'')+'</div><div class="crumb"><a href="'+base()+'/">الرئيسية</a> ‹ '+s[0]+'</div>';
+ if(!s[2]){w.innerHTML=head+'<div class="lock"><div class="ic">🔒</div><h2 style="font-family:Alexandria;margin:0 0 6px">مغلق · قيد التجهيز</h2><p>نجهّز لك هالقسم، تابعينا وبنعلن أول ما يفتح.</p><a href="https://wa.me/966563854969" target="_blank" rel="noopener">تواصلي معنا واتساب</a></div>';return}
+ w.innerHTML=head+'<div class="grid"><div class="ld">جاري تحميل القطع…</div></div>';
+ var g=w.querySelector('.grid');
+ var get=function(id){return (window.salla&&salla.api&&salla.api.product?salla.api.product.getDetails(id,['images']).then(function(r){return r.data}):Promise.reject()).catch(function(){return null})};
+ Promise.all(s[2].map(get)).then(function(list){list=list.filter(Boolean);g.innerHTML=list.length?list.map(card).join(''):'<div class="ld">ما فيه قطع حالياً</div>'});
+}
+function route(){var d=document.getElementById('sxd'),o=document.getElementById('sxo');if(d){d.classList.remove('on');o&&o.classList.remove('on');document.documentElement.style.overflow=''}var h=(location.hash||'').slice(1);if(S[h]){show(h);return true}var w=document.getElementById('sxsec');if(w&&w.style.display!=='none'){w.style.display='none';hide(false)}return false}
+window.addEventListener('hashchange',route);
+var tries=0;(function wait(){if(document.querySelector('header')&&(window.salla&&salla.api)||tries++>40){route()}else setTimeout(wait,150)})();
 })();
