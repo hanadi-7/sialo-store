@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 /* وضع التضمين داخل سلة: ?embed=1 */
-(function(){if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('emb');try{sessionStorage.setItem('sialoIntro','1')}catch(e){}}})();
+(function(){if(/[?&]view=1/.test(location.search))document.documentElement.classList.add('embv');if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('emb');try{sessionStorage.setItem('sialoIntro','1')}catch(e){}}})();
 </script>
 <style>
 html.emb #splash,html.emb .bar,html.emb body>header,html.emb .bnav,html.emb #drw,html.emb .ovl{display:none!important}
@@ -38,6 +38,13 @@ button{font:inherit;cursor:pointer}
 .rvl{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}.rvl.in{opacity:1;transform:none}
 .shine{position:relative;overflow:hidden}.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(120%);pointer-events:none}.shine.in::after{animation:sw 1.4s .5s ease-out 1}@keyframes sw{to{transform:translateX(-120%)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+html.embv body>*:not(.cv):not(script):not(style){display:none!important}
+html.embv .cv{position:relative!important;inset:auto!important;transform:none!important;overflow:visible!important;height:auto!important;min-height:0!important;display:none;padding-bottom:30px}
+html.embv .cv.on{display:block}
+html.embv .cv .bar2{display:none!important}
+html.embv body{overflow:visible!important;background:var(--blush)}
 </style>
 </head>
 <body>
