@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار أخلاقيات الحاسب COCS 214</title>
+<meta name="claude:search" content="An interactive practice exam for a Computer Ethics course with three sections: true or false, multiple choice, and fill in the blanks using a word bank shown above the sentences. The student answers, presses check, and sees a score with each correct answer highlighted. Arabic interface with English questions and optional Arabic translations, in sea blue, map brown and magenta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123441);--ink:light-dark(#13242e,#e8f1f4);--mute:light-dark(#4d5f68,#9fb4bd);--card:light-dark(#fff,#132a35);--line:light-dark(#d9dccb,#24414e);--acc:#d6127e;--brn:light-dark(#a8551b,#e39a62);--ok:light-dark(#0b7a4b,#4fd39a);--okbg:light-dark(#e2f5ea,#103a2a);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde7e5,#3d1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic","Overpass",system-ui,sans-serif;overflow-x:clip}
+.en{font-family:"Overpass","IBM Plex Sans Arabic",system-ui,sans-serif;direction:ltr;text-align:left}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,.blank:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sea);padding:28px 0 0}
+header h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:0 0 6px;font-weight:700}
+header p{margin:0 0 18px;color:var(--mute)}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:transparent;color:var(--ink);padding:12px 16px;min-height:44px;border-radius:12px 12px 0 0;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--acc)}
+.tabs small{color:var(--mute);font-weight:400}
+</style>
+<header>
+ <div class="wrap">
+  <h1>اختبار أخلاقيات الحاسب</h1>
+  <p>COCS 214 · صح وخطأ ٣٠ · اختيار من متعدد ٢٩ · أكمل الفراغ ١٥</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+ </div>
+</header>
+
+<style>
+main{padding:20px 0 48px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tgl{display:flex;align-items:center;gap:8px;color:var(--mute);min-height:44px}
+.tgl input{width:20px;height:20px;accent-color:var(--acc)}
+.lesson{margin:26px 0 10px;color:var(--brn);font-weight:700;font-size:15px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.q .t{display:flex;gap:10px;align-items:flex-start}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 13px Overpass,sans-serif}
+.q .en{flex:1;font-size:17px;font-weight:600}
+.ar{color:var(--mute);font-size:15px;margin:6px 38px 0 0}
+body:not(.tr) .ar{display:none}
+.opts{display:grid;gap:8px;margin-top:12px}
+.tf{grid-template-columns:1fr 1fr}
+.opt{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:10px 12px;min-height:44px;text-align:left;direction:ltr;display:flex;gap:10px;align-items:center}
+.opt b{flex:none;font-family:Overpass,sans-serif;color:var(--mute)}
+.opt .oa{display:block;color:var(--mute);font-size:14px;direction:rtl;text-align:right;margin-top:2px}
+body:not(.tr) .opt .oa{display:none}
+.tf .opt{justify-content:center;text-align:center;font-weight:600}
+.opt.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.q.done .opt{cursor:default}
+.fb{margin:8px 38px 0 0;font-weight:600;font-size:14px}
+.fb.good{color:var(--ok)}.fb.no{color:var(--bad)}
+</style>
+<main class="wrap">
+ <div class="bar">
+  <label class="tgl"><input type="checkbox" id="trn" checked> إظهار الترجمة العربية</label>
+  <label class="tgl"><input type="checkbox" id="shuf"> ترتيب عشوائي للأسئلة</label>
+ </div>
+ <div class="top" id="top"></div>
+ <div id="bankBox"></div>
+ <div id="list"></div>
+ <div class="foot"><span class="sc" id="score">أجيبي ثم اضغطي «تصحيح»</span><span><button class="rs" id="reset">محاولة جديدة</button> <button class="go" id="check">تصحيح</button></span></div>
+ <section class="hist"><h2>محاولاتي</h2><div id="hist"></div></section>
+</main>
+
+<style>
+.bank{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:6px}
+.bank h2{font-size:15px;margin:0 0 8px;color:var(--mute);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.chip{border:1.5px solid var(--brn);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font:600 15px Overpass,sans-serif}
+.chip.used{opacity:.35;text-decoration:line-through}
+.blank{display:inline-block;min-width:110px;border:0;border-bottom:2.5px dashed var(--brn);background:color-mix(in srgb,var(--brn) 10%,transparent);color:var(--acc);padding:2px 10px;margin:0 3px;border-radius:6px 6px 0 0;font:700 16px Overpass,sans-serif;min-height:34px;vertical-align:middle}
+.blank.act{border-bottom-style:solid;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.blank.right{color:var(--ok);border-color:var(--ok);background:var(--okbg)}
+.blank.wrong{color:var(--bad);border-color:var(--bad);background:var(--badbg)}
+.hint{font-size:14px;color:var(--mute);margin:0 0 4px}
+.foot{background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:14px;margin-top:18px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-weight:700;display:none}
+.top.show{display:block}
+.hist{margin-top:28px}.hist h2{font-size:20px;margin:0 0 10px}
+.hrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.hrow .p{font:800 17px Overpass,sans-serif}.hrow .m{color:var(--mute);font-size:14px}
+.empty{color:var(--mute)}
+.clr{border:0;background:none;color:var(--bad);text-decoration:underline;min-height:44px;padding:0}
+.foot .sc{font-weight:700}
+.foot button{border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700}
+.go{background:var(--acc);color:#fff}
+.rs{background:transparent;color:var(--bg);border:1.5px solid currentColor!important}
+</style>
+
+<script>
+{
+const L=["الدرس 1 · مقدمة Introduction","الدرس 2 · اتفاقيات عدم الإفصاح NDA","الدرس 3 · الملكية الفكرية Intellectual Property","الدرس 4 · خصوصية المعلومات Information Privacy","الدرس 5 · الانتحال وحقوق النشر Copyright & Plagiarism"];
+const TF=[
+[0,"Computer ethics refers to the morally acceptable use of computers.","تشير أخلاقيات الحاسب إلى الاستخدام المقبول أخلاقيًا للحواسيب.",1],
+[0,"Computer ethics became less important as technology developed.","أصبحت أخلاقيات الحاسب أقل أهمية مع تطور التكنولوجيا.",0],
+[0,"Computer professionals do not need to update their knowledge.","لا يحتاج المتخصصون في الحاسب إلى تحديث معارفهم.",0],
+[0,"Spreading personal information without consent may violate privacy.","نشر المعلومات الشخصية دون موافقة قد ينتهك الخصوصية.",1],
+[0,"Cookies cannot record information about websites visited.","لا تستطيع ملفات تعريف الارتباط تسجيل معلومات عن المواقع التي تمت زيارتها.",0],
+[0,"Freeware is software that is not protected by copyright.","البرامج المجانية هي برامج غير محمية بحقوق النشر.",0],
+[0,"Shareware may require payment for permanent use.","قد تتطلب البرامج التجريبية دفع رسوم للاستخدام الدائم.",1],
+[0,"Bug-free software is easy to produce.","من السهل إنتاج برامج خالية من الأخطاء.",0],
+[0,"Professionals should disclose confidential information to everyone.","يجب على المتخصصين الإفصاح عن المعلومات السرية للجميع.",0],
+[1,"Digital code, algorithms, and models can be duplicated instantaneously.","يمكن نسخ الشفرة الرقمية والخوارزميات والنماذج على الفور.",1],
+[1,"A breach of an NDA is considered a breach of contract.","يُعتبر انتهاك اتفاقية عدم الإفصاح بمثابة خرق للعقد.",1],
+[1,"An NDA helps protect trade secrets and client lists from being shared without authorization.","تساعد اتفاقية عدم الإفصاح على حماية الأسرار التجارية وقوائم العملاء من المشاركة دون تصريح.",1],
+[1,"In a mutual NDA, only one party is required to maintain confidentiality.","في اتفاقية عدم الإفصاح المتبادلة، يُطلب من طرف واحد فقط الحفاظ على السرية.",0],
+[1,"An NDA can help protect patent rights by preventing public disclosure of an invention.","يمكن لاتفاقية عدم الإفصاح أن تساعد في حماية حقوق براءة الاختراع من خلال منع الكشف العلني عن الاختراع.",1],
+[2,"Intellectual Property refers to creations of the mind that are legally protected.","الملكية الفكرية تشير إلى إبداعات العقل التي يحميها القانون.",1],
+[2,"Intellectual Property laws discourage creativity and innovation.","قوانين الملكية الفكرية تثبط الإبداع والابتكار.",0],
+[2,"Copyright can protect books, music, films, and software.","يمكن لحقوق النشر حماية الكتب والموسيقى والأفلام والبرمجيات.",1],
+[2,"Digital piracy means the illegal copying or distribution of content.","القرصنة الرقمية تعني النسخ أو التوزيع غير القانوني للمحتوى.",1],
+[2,"Open-source software always prohibits modification and sharing.","البرمجيات مفتوحة المصدر تمنع دائمًا التعديل والمشاركة.",0],
+[2,"Trade secrets may include business strategies, algorithms, and source code.","قد تشمل الأسرار التجارية استراتيجيات الأعمال والخوارزميات والشيفرة المصدرية.",1],
+[3,"Personal privacy protects individuals against undue interference, such as physical searches.","الخصوصية الشخصية تحمي الأفراد من التدخل غير المبرر، مثل عمليات التفتيش الجسدي.",1],
+[3,"Informational privacy deals only with physical protection of buildings.","خصوصية المعلومات تتعامل فقط مع الحماية المادية للمباني.",0],
+[3,"Unlinkability means that the sender and recipient cannot be identified as communicating with each other.","عدم قابلية الربط يعني أنه لا يمكن تحديد المرسل والمستقبل على أنهما يتواصلان مع بعضهما.",1],
+[3,"Comprehensive Privacy Laws apply only to the private sector.","قوانين الخصوصية الشاملة تطبق فقط على القطاع الخاص.",0],
+[3,"Accepting frequent-buyer cards may reduce personal privacy.","قبول بطاقات العملاء المتكررين قد يقلل من الخصوصية الشخصية.",1],
+[4,"Paraphrasing someone else's ideas without citing the original source is plagiarism.","إعادة صياغة أفكار شخص آخر دون توثيق المصدر الأصلي تُعد انتحالًا علميًا.",1],
+[4,"Accidental plagiarism happens intentionally in all cases.","يحدث الانتحال غير المقصود بشكل متعمد في جميع الحالات.",0],
+[4,"Copyright generally protects the expression of an idea, not the idea itself.","تحمي حقوق النشر التعبير عن الفكرة وليس الفكرة نفسها بشكل عام.",1],
+[4,"Copyright owners may have the right to reproduce, distribute, and publish their work.","قد يكون لأصحاب حقوق النشر الحق في نسخ أعمالهم وتوزيعها ونشرها.",1],
+[4,"A scientific fact and a mathematical formula are generally protected by copyright.","الحقيقة العلمية والمعادلة الرياضية محميتان بشكل عام بحقوق النشر.",0]];
+const MC=[
+[0,"What are ethics?","ما المقصود بالأخلاقيات؟",[["Computer programs","برامج الحاسب"],["Standards of moral conduct","معايير السلوك الأخلاقي"],["Hardware devices","أجهزة الحاسب"],["Internet services","خدمات الإنترنت"]],1],
+[0,"What is computer ethics?","ما المقصود بأخلاقيات الحاسب؟",[["Using computers appropriately","استخدام الحواسيب بطريقة مناسبة"],["Repairing computers","إصلاح الحواسيب"],["Designing hardware","تصميم الأجهزة"],["Selling computers","بيع الحواسيب"]],0],
+[0,"Which primary issue concerns who owns information and software?","أي قضية رئيسية تتعلق بملكية المعلومات والبرامج؟",[["Privacy","الخصوصية"],["Accuracy","الدقة"],["Property","الملكية"],["Access","الوصول"]],2],
+[0,"Which software license allows free copying and distribution while retaining copyright protection?","أي ترخيص يسمح بنسخ البرامج وتوزيعها مجانًا مع بقاء حقوق النشر؟",[["Public Domain","الملكية العامة"],["Freeware","البرامج المجانية"],["Shareware","البرامج التجريبية"],["All Rights Reserved","جميع الحقوق محفوظة"]],1],
+[0,"What is required for permanent use of many shareware programs?","ما المطلوب للاستخدام الدائم للعديد من البرامج التجريبية؟",[["A registration fee","رسوم تسجيل"],["A new computer","حاسب جديد"],["A free license always","ترخيص مجاني دائمًا"],["No permission","عدم الحاجة إلى إذن"]],0],
+[0,"What is a computer worm?","ما الدودة الحاسوبية؟",[["A security password","كلمة مرور أمنية"],["A backup file","ملف نسخة احتياطية"],["A program that continuously self-replicates","برنامج يكرر نفسه باستمرار"],["An encryption key","مفتاح تشفير"]],2],
+[0,"Which tool helps restrict unauthorized network access?","أي أداة تساعد على تقييد الوصول غير المصرح به عبر الشبكة؟",[["Firewall","جدار الحماية"],["Screen saver","شاشة التوقف"],["Word processor","معالج النصوص"],["Printer","الطابعة"]],0],
+[0,"Which action helps conserve electricity?","أي إجراء يساعد على ترشيد استهلاك الكهرباء؟",[["Leaving computers on all night","ترك الحواسيب تعمل طوال الليل"],["Turning computers off after work","إيقاف الحواسيب بعد انتهاء العمل"],["Increasing screen brightness unnecessarily","زيادة سطوع الشاشة دون حاجة"],["Avoiding recycling","تجنب إعادة التدوير"]],1],
+[1,"Which of the following is an example of general skill?","أي من الأمور التالية مثال على المهارة العامة؟",[["Confidential customer lists","قوائم العملاء السرية"],["Programming knowledge","معرفة البرمجة"],["Proprietary algorithms","الخوارزميات المملوكة"],["Secret sales figures","أرقام المبيعات السرية"]],1],
+[1,"What is the main purpose of a Non-Disclosure Agreement (NDA)?","ما الغرض الرئيسي من اتفاقية عدم الإفصاح؟",[["To share all company information publicly","مشاركة جميع معلومات الشركة علنًا"],["To protect confidential information","حماية المعلومات السرية"],["To eliminate research costs","القضاء على تكاليف البحث"],["To publish software code","نشر كود البرمجيات"]],1],
+[1,"Who is the receiving party in an NDA?","من هو الطرف المتلقي في اتفاقية عدم الإفصاح؟",[["The person who owns confidential information","الشخص الذي يملك المعلومات السرية"],["The person who publishes research papers","الشخص الذي ينشر الأوراق البحثية"],["The person or organization bound to secrecy","الشخص أو المنظمة الملزمة بالسرية"],["The person who develops industry standards","الشخص الذي يطور معايير الصناعة"]],2],
+[1,"What are the two main purposes of an NDA?","ما الغرضان الرئيسيان من اتفاقية عدم الإفصاح؟",[["Employment and training","التوظيف والتدريب"],["Confidentiality and protection","السرية والحماية"],["Marketing and advertising","التسويق والإعلان"],["Production and distribution","الإنتاج والتوزيع"]],1],
+[1,"Which type of NDA involves two parties sharing confidential information with each other?","ما نوع الاتفاقية الذي يتضمن تبادل المعلومات السرية بين طرفين؟",[["Unilateral NDA","اتفاقية أحادية"],["Mutual NDA","اتفاقية متبادلة"],["Multilateral NDA","اتفاقية متعددة الأطراف"],["Employment contract","عقد عمل"]],1],
+[1,"How many parties are involved in a multilateral NDA?","كم عدد الأطراف في اتفاقية عدم الإفصاح متعددة الأطراف؟",[["One party","طرف واحد"],["Two parties","طرفان"],["Three or more parties","ثلاثة أطراف أو أكثر"],["No parties","لا يوجد أطراف"]],2],
+[2,"Which type of IP protects original creative works?","أي نوع من الملكية الفكرية يحمي الأعمال الإبداعية الأصلية؟",[["Patent","براءة الاختراع"],["Trademark","العلامة التجارية"],["Copyright","حقوق النشر"],["Trade Secret","السر التجاري"]],2],
+[2,"Which type of IP can protect a new technical invention?","أي نوع من الملكية الفكرية يمكنه حماية اختراع تقني جديد؟",[["Copyright","حقوق النشر"],["Patent","براءة الاختراع"],["Trademark","العلامة التجارية"],["Trade Secret","السر التجاري"]],1],
+[2,"What is the main purpose of a trademark?","ما الغرض الرئيسي من العلامة التجارية؟",[["To protect inventions","حماية الاختراعات"],["To identify goods and services","تمييز السلع والخدمات"],["To protect books only","حماية الكتب فقط"],["To prevent all software use","منع استخدام جميع البرمجيات"]],1],
+[2,"Which of the following is an example of a trade secret?","أي مما يلي يُعد مثالًا على السر التجاري؟",[["A public photograph","صورة عامة"],["A published book","كتاب منشور"],["A confidential business strategy","استراتيجية عمل سرية"],["A public company logo","شعار شركة عام"]],2],
+[2,"What is digital piracy?","ما المقصود بالقرصنة الرقمية؟",[["Legal software development","تطوير البرمجيات بشكل قانوني"],["Illegal copying or distribution of content","النسخ أو التوزيع غير القانوني للمحتوى"],["Creating a trademark","إنشاء علامة تجارية"],["Protecting an invention","حماية اختراع"]],1],
+[2,"Which practice should students and professionals follow?","أي ممارسة ينبغي للطلاب والمهنيين اتباعها؟",[["Copying work without permission","نسخ العمل دون إذن"],["Ignoring software agreements","تجاهل اتفاقيات البرمجيات"],["Using unlicensed software","استخدام برمجيات غير مرخصة"],["Citing sources properly","توثيق المصادر بشكل صحيح"]],3],
+[3,"According to Alan Westin (1967), what is Privacy?","وفقًا لتعريف آلان ويستين (1967)، ما المقصود بالخصوصية؟",[["The right to share all personal information","الحق في مشاركة جميع المعلومات الشخصية"],["The right to determine when, how, and to what extent personal information is communicated","الحق في تحديد متى وكيف وإلى أي مدى تُشارك المعلومات الشخصية"],["The right to access other people's information","الحق في الوصول إلى معلومات الآخرين"],["The right to use the Internet freely","الحق في استخدام الإنترنت بحرية"]],1],
+[3,"Which dimension of privacy protects the physical area surrounding a person?","أي بُعد من أبعاد الخصوصية يحمي المنطقة المادية المحيطة بالشخص؟",[["Personal Privacy","الخصوصية الشخصية"],["Informational Privacy","خصوصية المعلومات"],["Territorial Privacy","الخصوصية المكانية"],["Communication Privacy","خصوصية الاتصالات"]],2],
+[3,"What is the most serious crime against privacy?","ما أخطر جريمة ضد الخصوصية؟",[["Data Mining","التنقيب في البيانات"],["Identity Theft","سرقة الهوية"],["Teleworking","العمل عن بُعد"],["Distance Learning","التعلم عن بُعد"]],1],
+[3,"What does Anonymity mean in Privacy-Enhancing Technologies (PETs)?","ماذا يعني إخفاء الهوية في تقنيات تعزيز الخصوصية؟",[["Using a service without disclosing the user's identity","استخدام خدمة دون الكشف عن هوية المستخدم"],["Sharing personal information with companies","مشاركة المعلومات الشخصية مع الشركات"],["Storing personal data permanently","تخزين البيانات الشخصية بشكل دائم"],["Identifying the sender and receiver","تحديد المرسل والمستقبل"]],0],
+[4,"What is Direct Plagiarism?","ما هو الانتحال العلمي المباشر؟",[["Reusing your previous work","إعادة استخدام عملك السابق"],["Copying another person's work word-for-word without proper citation","نسخ عمل شخص آخر حرفيًا دون توثيق"],["Using your own ideas","استخدام أفكارك الخاصة"],["Forgetting to submit an assignment","نسيان تسليم الواجب"]],1],
+[4,"What is Self-Plagiarism?","ما هو الانتحال الذاتي؟",[["Copying from websites","النسخ من المواقع"],["Using another person's ideas","استخدام أفكار شخص آخر"],["Reusing your previously submitted work without appropriate disclosure","إعادة استخدام عملك السابق دون الإفصاح عنه"],["Copying a book","نسخ كتاب"]],2],
+[4,"What is Mosaic Plagiarism?","ما هو الانتحال الفسيفسائي؟",[["Combining phrases and ideas from multiple sources without acknowledgment","دمج عبارات وأفكار من عدة مصادر دون توثيق"],["Writing original research","كتابة بحث أصيل"],["Reusing your own assignment","إعادة استخدام واجبك"],["Citing all sources correctly","توثيق جميع المصادر بشكل صحيح"]],0],
+[4,"What does Copyright protect?","ماذا تحمي حقوق النشر؟",[["General ideas only","الأفكار العامة فقط"],["Scientific facts only","الحقائق العلمية فقط"],["Original creative works such as books, music, photographs, and software","الأعمال الإبداعية الأصلية مثل الكتب والموسيقى والصور والبرمجيات"],["Mathematical formulas only","المعادلات الرياضية فقط"]],2],
+[4,"Which of the following is NOT generally protected by Copyright?","أي مما يلي لا تحميه حقوق النشر بشكل عام؟",[["An original photograph","صورة أصلية"],["Original software code","شيفرة برمجية أصلية"],["A written article","مقال مكتوب"],["A general idea","الفكرة العامة"]],3]];
+const FB=[
+[0,"An ethical act should be ___ to all parties involved.","يجب أن يكون التصرف الأخلاقي ____ لجميع الأطراف المعنية.","fair"],
+[0,"___ is the responsibility to protect data about individuals.","____ هي مسؤولية حماية بيانات الأفراد.","Privacy"],
+[0,"Data collectors are responsible for ensuring data ___.","يتحمل جامعو البيانات مسؤولية ضمان ____ البيانات.","Accuracy"],
+[0,"Software that tracks online movements is called ___.","تسمى البرامج التي تتبع النشاط عبر الإنترنت ____.","Spyware"],
+[0,"Unsolicited bulk email is called ___.","يسمى البريد الإلكتروني الجماعي غير المرغوب فيه ____.","Spam"],
+[0,"Website files that record browsing information are called ___.","تسمى الملفات التي تسجل معلومات التصفح ____.","Cookies"],
+[0,"Software that allows a trial period before payment is called ___.","تسمى البرامج التي تسمح بفترة تجريبية قبل الدفع ____.","Shareware"],
+[0,"Illegal software copying is called software ___.","يسمى نسخ البرامج بصورة غير قانونية ____ البرامج.","Piracy"],
+[0,"Employees are the largest category of computer ___.","الموظفون هم الفئة الأكبر من ____ الحاسب.","criminals"],
+[0,"Computer professionals should maintain their level of ___.","يجب على المتخصصين في الحاسب الحفاظ على مستوى ____ لديهم.","competence"],
+[1,"Employees and contractors owe a duty of loyalty to their employers, which is known as ___ trust.","الموظفون والمقاولون مدينون بواجب الولاء لأصحاب العمل، وهو ما يُعرف باسم الثقة ____.","Fiduciary"],
+[1,"An NDA is largely a form of ___ control.","اتفاقية عدم الإفصاح هي إلى حد كبير شكل من أشكال السيطرة ____.","Directive"],
+[1,"An NDA helps prevent unauthorized copying, distribution, or commercial ___ of confidential information.","تساعد اتفاقية عدم الإفصاح على منع النسخ أو التوزيع أو ____ التجاري للمعلومات السرية دون تصريح.","Exploitation"],
+[2,"___ protects original creative works such as books and music.","تحمي ____ الأعمال الإبداعية الأصلية مثل الكتب والموسيقى.","Copyright"],
+[2,"A ___ distinguishes the goods or services of one business from another.","تُميّز ____ سلع أو خدمات شركة عن أخرى.","Trademark"]];
+
+const SEC=[{k:"tf",name:"صح وخطأ",d:TF},{k:"mc",name:"اختيار من متعدد",d:MC},{k:"fb",name:"أكمل الفراغ",d:FB}];
+const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=i=>document.getElementById(i);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S,H=[];try{H=JSON.parse(localStorage.getItem('ethicsHist')||'[]')}catch(e){}
+const saveH=()=>{try{localStorage.setItem('ethicsHist',JSON.stringify(H))}catch(e){}};
+const saveS=()=>{try{localStorage.setItem('ethicsState',JSON.stringify(S))}catch(e){}};
+const NM={tf:'صح وخطأ',mc:'اختيار من متعدد',fb:'أكمل الفراغ'};
+const fmt=t=>new Date(t).toLocaleString('ar-SA-u-nu-latn',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+function correct(k){const a=S.ans[k];let c=0;SEC.find(s=>s.k===k).d.forEach((q,i)=>{if(k==='tf'?a[i]===q[3]:k==='mc'?a[i]===q[4]:(a[i]||'').toLowerCase()===q[3].toLowerCase())c++});return c}
+function hist(){$('hist').innerHTML=H.length?H.slice().reverse().map(h=>`<div class="hrow"><span><b>${NM[h.k]}</b><br><span class="m">${fmt(h.t)}</span></span><span class="p">${h.c} / ${h.n} <span class="m">(${Math.round(h.c/h.n*100)}%)</span></span></div>`).join('')+'<button class="clr" id="clr">مسح سجل المحاولات</button>':'<p class="empty">ما فيه محاولات للحين. حلّي أي قسم واضغطي «تصحيح» وتنحفظ نتيجتك هنا.</p>'}
+const fresh=()=>({tab:"tf",tr:true,shuf:false,ans:{tf:{},mc:{},fb:{}},done:{tf:false,mc:false,fb:false},order:{tf:null,mc:null,fb:null},bank:shuffle(FB.map(x=>x[3])),act:null});
+function order(k){const n=SEC.find(s=>s.k===k).d.length,base=[...Array(n).keys()];if(!S.shuf)return base;if(!S.order[k])S.order[k]=shuffle(base);return S.order[k]}
+
+function tabs(){$("tabs").innerHTML=SEC.map(s=>`<button role="tab" data-t="${s.k}" aria-selected="${S.tab===s.k}">${s.name} <small>${(()=>{const l=H.filter(h=>h.k===s.k).pop();return l?"آخر نتيجة "+l.c+"/"+l.n:s.d.length})()}</small></button>`).join("")}
+
+function render(){
+ tabs();document.body.classList.toggle("tr",S.tr);$("trn").checked=S.tr;$("shuf").checked=S.shuf;
+ const k=S.tab,sec=SEC.find(s=>s.k===k),done=S.done[k],a=S.ans[k];
+ let html="",last=-1,num=0;
+ for(const i of order(k)){
+  const q=sec.d[i];num++;
+  if(!S.shuf&&q[0]!==last){last=q[0];html+=`<div class="lesson">${L[q[0]]}</div>`}
+  let body="",fb="";
+  if(k==="tf"){
+   body=`<div class="opts tf">${[[1,"True · صح"],[0,"False · خطأ"]].map(([v,l])=>{let c=a[i]===v?" sel":"";if(done){if(v===q[3])c=" right";else if(a[i]===v)c=" wrong"}return `<button class="opt${c}" data-i="${i}" data-v="${v}">${l}</button>`}).join("")}</div>`;
+  }else if(k==="mc"){
+   body=`<div class="opts">${q[3].map((o,v)=>{let c=a[i]===v?" sel":"";if(done){if(v===q[4])c=" right";else if(a[i]===v)c=" wrong"}return `<button class="opt${c}" data-i="${i}" data-v="${v}"><b>${"ABCD"[v]}</b><span>${E(o[0])}<span class="oa">${E(o[1])}</span></span></button>`}).join("")}</div>`;
+  }
+  if(done){const ok=k==="tf"?a[i]===q[3]:k==="mc"?a[i]===q[4]:(a[i]||"").toLowerCase()===q[3].toLowerCase();
+   const corr=k==="tf"?(q[3]?"True · صح":"False · خطأ"):k==="mc"?"ABCD"[q[4]]+") "+q[3][q[4]][0]:q[3];
+   fb=`<div class="fb ${ok?"good":"no"}">${ok?"✓ إجابة صحيحة":(a[i]===undefined||a[i]===""?"لم تُجب · ":"✗ خطأ · ")+(ok?"":"الصحيح: "+E(corr))}</div>`}
+  let text=E(q[1]);
+  if(k==="fb"){let c=S.act===i?" act":"";if(done)c=(a[i]||"").toLowerCase()===q[3].toLowerCase()?" right":" wrong";
+   text=text.replace("___",`<button class="blank${c}" data-b="${i}" aria-label="فراغ ${num}">${E(a[i]||"")}</button>`)}
+  html+=`<div class="q${done?" done":""}"><div class="t"><span class="n">${num}</span><span class="en">${text}</span></div><div class="ar">${E(q[2])}</div>${body}${fb}</div>`;
+ }
+ $("list").innerHTML=html;
+ if(k==="fb"){const used=Object.values(a);
+  $("bankBox").innerHTML=`<div class="bank"><h2>بنك الكلمات — اختاري فراغًا ثم اضغطي الكلمة المناسبة (اضغطي فراغًا ممتلئًا لتفريغه)</h2><div class="chips">${S.bank.map(w=>`<button class="chip${used.includes(w)?" used":""}" data-w="${E(w)}">${E(w)}</button>`).join("")}</div></div>`}
+ else $("bankBox").innerHTML="";
+ score();hist();saveS();
+}
+function score(){const k=S.tab,sec=SEC.find(s=>s.k===k),a=S.ans[k],n=sec.d.length,answered=Object.keys(a).filter(i=>a[i]!==""&&a[i]!==undefined).length;
+ $("top").classList.toggle("show",S.done[k]);
+ if(!S.done[k]){$("score").textContent=`أجبتِ ${answered} من ${n}`;return}
+ const c=correct(k);$("score").textContent=`النتيجة: ${c} / ${n} (${Math.round(c/n*100)}%)`;$("top").textContent=`نتيجتك في ${NM[k]}: ${c} من ${n} (${Math.round(c/n*100)}%) — الإجابات الصحيحة باللون الأخضر`}
+
+function nextBlank(from){const o=order("fb");const idx=o.indexOf(from);for(let j=1;j<=o.length;j++){const i=o[(idx+j)%o.length];if(!S.ans.fb[i])return i}return null}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.t){S.tab=t.dataset.t;render();scrollTo({top:0});return}
+ const k=S.tab;
+ if(t.classList.contains("opt")&&!S.done[k]){S.ans[k][+t.dataset.i]=+t.dataset.v;render();return}
+ if(t.dataset.b!==undefined&&!S.done.fb){const i=+t.dataset.b;if(S.ans.fb[i]){delete S.ans.fb[i];S.act=i}else S.act=S.act===i?null:i;render();return}
+ if(t.dataset.w!==undefined&&!S.done.fb){const w=t.dataset.w;
+  for(const i in S.ans.fb)if(S.ans.fb[i]===w)delete S.ans.fb[i];
+  let i=S.act;if(i===null)i=nextBlank(-1);if(i===null)return;
+  S.ans.fb[i]=w;S.act=nextBlank(i);render();return}
+ if(t.id==="check"){if(S.done[k])return;S.done[k]=true;S.act=null;H.push({k,c:correct(k),n:SEC.find(s=>s.k===k).d.length,t:Date.now()});saveH();render();scrollTo({top:0});return}
+ if(t.id==="clr"){H=[];saveH();render();return}
+ if(t.id==="reset"){S.ans[k]={};S.done[k]=false;S.order[k]=null;S.act=null;if(k==="fb")S.bank=shuffle(FB.map(x=>x[3]));render();scrollTo({top:0})}
+});
+$("trn").addEventListener("change",e=>{S.tr=e.target.checked;render()});
+$("shuf").addEventListener("change",e=>{S.shuf=e.target.checked;S.order={tf:null,mc:null,fb:null};render()});
+
+const start=d=>{if(!(d&&d.ans)){try{d=JSON.parse(localStorage.getItem('ethicsState')||'null')}catch(e){d=null}}S=d&&d.ans?d:fresh();render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
